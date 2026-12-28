@@ -113,3 +113,37 @@ Rejected: Phone number must be 10 digits starting with 0.
 ### Adding a gift voucher
 
 I would add a new class, such as `GiftVoucher`, that implements `PaymentMethod` with its own `getName()` and `getFee()`, then create one where it is needed. I would not change `checkout()`, the interface or the other payment classes.
+
+## Question 4: Abstraction
+
+### Output
+
+```
+Student,Course,Score
+Daniel Gyasi,DCIT 201,85
+Ama Mensah,DCIT 201,78
+Kofi Boateng,DCIT 201,66
+Records: 3. Generated on 2026-12-28
+Saved to output/lab-scores.csv
+
+# Lab Scores
+
+| Student | Course | Score |
+| --- | --- | --- |
+| Daniel Gyasi | DCIT 201 | 85 |
+| Ama Mensah | DCIT 201 | 78 |
+| Kofi Boateng | DCIT 201 | 66 |
+
+Records: 3. Generated on 2026-12-28
+Saved to output/lab-scores.md
+
+Cannot instantiate abstract class ReportExporter
+```
+
+### Why export() is final but formatHeader() and formatRow() are abstract
+
+`export()` is `final` because the steps (header, rows, footer) must be the same for every exporter, so no subclass may change them. `formatHeader()` and `formatRow()` are `abstract` because the formatting differs, so each subclass must provide its own.
+
+### Interface, abstract class and trait
+
+The interface `Exportable` states what an exporter must be able to do, and `saveReport()` depends only on it. The abstract class `ReportExporter` holds the shared data and steps, and cannot be instantiated. The trait `Timestampable` provides a reusable `stamp()` method that any class can use without inheriting from a particular parent.
