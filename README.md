@@ -147,3 +147,11 @@ Cannot instantiate abstract class ReportExporter
 ### Interface, abstract class and trait
 
 The interface `Exportable` states what an exporter must be able to do, and `saveReport()` depends only on it. The abstract class `ReportExporter` holds the shared data and steps, and cannot be instantiated. The trait `Timestampable` provides a reusable `stamp()` method that any class can use without inheriting from a particular parent.
+
+
+## AI usage statement
+
+I used Claude AI to:
+- Write the test programs.
+- help build up this README.
+- Guided me step by step through setting up PhpStorm and using Git and GitHub.
