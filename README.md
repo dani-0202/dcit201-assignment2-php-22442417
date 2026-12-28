@@ -56,3 +56,39 @@ Readonly ID: Cannot modify readonly property StudentRecord::$studentId
 `readonly` controls whether a property can change: once it is set, it cannot be modified.
 
 `$studentId` is `public readonly` because other code needs to read it, but it must never change. `$scores` is `private` because it has to change when courses are added, but only through `addScore()`, which checks each entry.
+
+## Question 2: Inheritance
+
+### Output
+
+```
+Summaries
+Jasmine Rice 5kg (FD-001) - GHS 120.00, Expires: 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 25.00, Expires: 2026-01-15
+Electric Kettle (EL-001) - GHS 180.00, Warranty: 12 months
+Galaxy A55 (PH-001) - GHS 3,500.00, Warranty: 24 months, Storage: 128GB
+
+Expiry check (2026-12-28)
+FD-001: not expired
+FD-002: expired
+
+Phone after 10% discount
+Galaxy A55 (PH-001) - GHS 3,150.00, Warranty: 24 months, Storage: 128GB
+
+Inheritance checks
+SmartPhone instanceof Product: yes
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+```
+
+### Why SmartPhone can use $this->name but not $this->sku
+
+`name` is `protected` in `Product`, so subclasses can access it. `sku` is `private`, so only code inside `Product` can access it directly. `SmartPhone` can still read it with `getSku()`.
+
+### Overriding getSku()
+
+```
+Fatal error: Cannot override final method Product::getSku() in C:\Users\user\dcit201-assignment2-php-22442417\q2-inheritance\FoodItem.php on line 28
+```
+
+This happens because `getSku()` is declared `final` in `Product`, so no subclass may override it.
